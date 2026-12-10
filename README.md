@@ -1,14 +1,21 @@
-# vox-style-suite
+# Vox Style Suite: Vox-style animation plugin for Claude Code
 
-A free Claude Code plugin that makes **Vox-style explainer videos** with [Remotion](https://remotion.dev), from a 15-second Short to a 15-minute documentary. Every element is drawn in code and timed to the narrator's words.
+**Make Vox-style animation and documentary explainer videos with Claude Code and [Remotion](https://remotion.dev): free and open source.** A Claude Code skill (plugin) that turns a topic into a finished Vox-style explainer, from a 15-second YouTube Short to a 15-minute documentary. Every map, card, label and mark is drawn in code and timed to the narrator's words, and realistic pictures come from Google Nano Banana (Gemini) prompts the plugin writes for you.
+
+![Vox style animation made with Claude Code: engraved atlas map, paper wall and warm desk looks](assets/demo.gif)
+
+```
+/plugin marketplace add mrgoraya/vox-style-suite
+/plugin install vox-style-suite@think-with-mr-vox
+```
 
 ## Three looks in one kit (mix them per chapter)
 
 | Look | Feels like | Example |
 |---|---|---|
-| **Atlas map** | engraved old map on paper, torn "FIG. 01" card, ransom-note numbers, yellow tape tags, marker scribbles, dashed routes with a little ship | `examples/vox-test-15s-1080p-v2.mp4` |
-| **Paper wall** | grey paper wall with a light shaft, Didone dates with highlighter, torn-paper photo windows, stickers, newspaper clipping, red string | `examples/vox-wall-demo-15s-1080p.mp4` |
-| **Warm desk** (vertical) | warm desk with blind shadows, engraving card, cinematic photos with flash cuts, punchy caps, word-by-word captions, iris wipe | `examples/vox-desk-demo-15s-1080x1920.mp4` |
+| **Atlas map** | engraved old map on paper, torn "FIG. 01" card, ransom-note numbers, yellow tape tags, marker scribbles, dashed routes with a little ship | [watch](examples/vox-test-15s-1080p-v2.mp4) |
+| **Paper wall** | grey paper wall with a light shaft, Didone dates with highlighter, torn-paper photo windows, stickers, newspaper clipping, red string | [watch](examples/vox-wall-demo-15s-1080p.mp4) |
+| **Warm desk** (vertical) | warm desk with blind shadows, engraving card, cinematic photos with flash cuts, punchy caps, word-by-word captions, iris wipe | [watch](examples/vox-desk-demo-15s-1080x1920.mp4) |
 
 **Six colour themes:** `classic` · `voxYellow` · `redInk` · `navyTeal` · `coldGrey` · `sepia`
 
