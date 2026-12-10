@@ -1,0 +1,16 @@
+{
+  "name": "think-with-mr-vox",
+  "owner": {
+    "name": "Think with MR",
+    "url": "https://www.youtube.com/@ThinkwithMRG"
+  },
+  "description": "Free Claude Code plugins from the Think with MR YouTube channel.",
+  "plugins": [
+    {
+      "name": "vox-style-suite",
+      "source": "./",
+      "description": "Vox-style explainer editing kit for Remotion: engraved paper maps, FIG cards, ransom numbers, tape tags, marker marks, word-synced timing.",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "vox-style-suite",
+  "version": "2.0.0",
+  "description": "Free Vox-style explainer kit for Claude Code + Remotion: three mixable looks (atlas map, paper wall, warm desk), six colour themes, Nano Banana image prompts, 15 s Shorts to 15 min chapters, word-synced timing.",
+  "author": {
+    "name": "Think with MR",
+    "url": "https://www.youtube.com/@ThinkwithMRG"
+  },
+  "homepage": "https://www.youtube.com/@ThinkwithMRG",
+  "keywords": [
+    "vox",
+    "video editing",
+    "remotion",
+    "motion graphics",
+    "explainer",
+    "map animation",
+    "paper collage",
+    "nano banana",
+    "gemini",
+    "shorts",
+    "documentary"
+  ],
+  "license": "MIT"
+}

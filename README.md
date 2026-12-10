@@ -1,0 +1,61 @@
+# vox-style-suite
+
+A free Claude Code plugin that makes **Vox-style explainer videos** with [Remotion](https://remotion.dev), from a 15-second Short to a 15-minute documentary. Every element is drawn in code and timed to the narrator's words.
+
+## Three looks in one kit (mix them per chapter)
+
+| Look | Feels like | Example |
+|---|---|---|
+| **Atlas map** | engraved old map on paper, torn "FIG. 01" card, ransom-note numbers, yellow tape tags, marker scribbles, dashed routes with a little ship | `examples/vox-test-15s-1080p-v2.mp4` |
+| **Paper wall** | grey paper wall with a light shaft, Didone dates with highlighter, torn-paper photo windows, stickers, newspaper clipping, red string | `examples/vox-wall-demo-15s-1080p.mp4` |
+| **Warm desk** (vertical) | warm desk with blind shadows, engraving card, cinematic photos with flash cuts, punchy caps, word-by-word captions, iris wipe | `examples/vox-desk-demo-15s-1080x1920.mp4` |
+
+**Six colour themes:** `classic` · `voxYellow` · `redInk` · `navyTeal` · `coldGrey` · `sepia`
+
+## How it works
+
+When you start, Claude asks:
+- your **topic**,
+- the **length** (15 s to 15 min),
+- the **style** (atlas / wall / desk / mix),
+- the **colour theme**,
+- the **format** (16:9 or 9:16),
+- the **voice**,
+- how you want to make the **images**.
+
+Then it:
+1. researches and writes the script, then shows it to you,
+2. plans every beat (and the chapters for long videos),
+3. writes ready-to-paste **Google Nano Banana (Gemini)** prompts with exact filenames for the realistic pictures. Add a Gemini API key and the plugin generates them all for you (usually a few cents per image), or paste them into the free Gemini app yourself, or let Claude do it in your Chrome,
+4. builds the scenes, checks still frames for overlaps, and renders at 1080p. Long videos render chapter by chapter and get a loudness-matched audio mix.
+
+## Install
+
+```
+/plugin marketplace add mrgoraya/vox-style-suite
+/plugin install vox-style-suite@think-with-mr-vox
+```
+
+Then ask: *"Make a 10-minute Vox-style video about the Panama Canal."*
+
+## What you need
+
+- Node 20+ and a Remotion project (`npx create-video@latest`) with `@remotion/google-fonts`
+- Python 3 with `numpy` + `Pillow`, and ffmpeg
+- For maps: `npm i d3-geo topojson-client world-atlas` (in a temp folder)
+- A narration (your voice, or a free TTS such as Kokoro) and Whisper for word timings
+- For images, either a Gemini API key from [AI Studio](https://aistudio.google.com/apikey) (set `GEMINI_API_KEY` in your shell or a `.env` file; never commit it) or a Google account for the free Gemini app
+
+## Inside
+
+| Path | What |
+|---|---|
+| `skills/vox-style-suite/SKILL.md` | The workflow: intake, script, beats, images, voice, build, check, render |
+| `…/references/style-guide.md` | Palette, fonts, sizes, timings and layer order of all three looks, measured frame by frame |
+| `…/references/nano-banana-prompts.md` | Prompt anatomy, style blocks per look and theme, the hand-off |
+| `…/templates/VoxKit.tsx`, `VoxStyles.tsx` | ~40 components + 6 themes |
+| `…/templates/SuezTest.tsx`, `WallDemo.tsx`, `DeskDemo.tsx` | The three demos |
+| `…/templates/LongForm.tsx` | The chapter skeleton for 3–15 min videos |
+| `…/scripts/` | map builder, paper texture, Gemini API image generator, image checker + cut-outs, long render, audio mix |
+
+Made by [Think with MR](https://www.youtube.com/@ThinkwithMRG). MIT licence. Demo images were generated with Google Gemini.
