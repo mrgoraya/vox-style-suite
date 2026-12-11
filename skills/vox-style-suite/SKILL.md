@@ -29,18 +29,17 @@ Before you write anything, ask with the AskUserQuestion tool. Skip only the ques
 
 **Call 2**
 5. **Voice**: the user's own recording · their voice clone · free stock narrator (Kokoro) · no voice (music only).
-6. **Images**:
-   - **Gemini API key** (fastest, unattended; API images are usually billed per image),
-   - the user pastes the prompts into the free Gemini app,
-   - Claude drives the Gemini app in the user's Chrome,
-   - no realistic images (code-drawn only).
+6. **Images**: first ask "Do you have a Gemini Pro plan or a paid Gemini API key (billing turned on in Google AI Studio)?"
+   - **Yes (Pro plan or paid)** → `api`: ask them to add their Gemini API key themselves as `GEMINI_API_KEY` (see Step 3), then make ONE test image first. If it works, the rest are made unattended. If the script says **NO QUOTA**, the key can't make images: switch to `chrome`.
+   - **No** (free plan, or no key) → `chrome`: Claude makes the images in the Gemini app in the user's Chrome and downloads them. A free-tier API key gets 0 image generations, so don't try the API.
+   - Other options if they ask: `user` (they paste the prompts into Gemini themselves) or `none` (code-drawn only, no realistic images).
 
 Ask for the **topic** in plain text if the user hasn't given one. Ask also for an angle or key facts if they have them.
 
 Save the answers to `<project>/vox.config.json`:
 
 ```json
-{ "topic": "...", "lengthSec": 600, "style": "mix", "theme": "classic", "format": "16:9", "voice": "kokoro:am_michael", "images": "api" }
+{ "topic": "...", "lengthSec": 600, "style": "mix", "theme": "classic", "format": "16:9", "voice": "kokoro:am_michael", "images": "chrome" }
 ```
 
 Reuse that file for later videos in the same project and only ask about what changes.
@@ -67,9 +66,9 @@ Follow `references/nano-banana-prompts.md`.
 
 1. Write `<project>/prompts.md` with one block per image: filename, type (CUTOUT / PLATE / FULL / ENGRAVING), aspect, and the full prompt with the fixed style block for this look and theme.
 2. Make the images the way the user chose:
-   - **api**: run `python3 scripts/gen_images.py <project>/prompts.md public/vox/img`. It reads the key from `GEMINI_API_KEY` (shell or a `.env` file next to prompts.md) and skips files that already exist; `--only name.png --force` redoes one image, and `--dry-run` lists the jobs without calling the API. If there is no key, tell the user to get one at aistudio.google.com/apikey and set it themselves (`export GEMINI_API_KEY=...` in `~/.zshrc`, or a `.env` file that is never committed). Never ask them to paste the key into chat. If the model name is refused, run `--list-models` and pass `--model <name>` (or set `VOX_IMAGE_MODEL`). Before a batch of more than ~20 images, remind them that API images usually cost money.
+   - **api**: if `GEMINI_API_KEY` is not set, ask the user to add it (get one at aistudio.google.com/apikey, with billing on; save it as `export GEMINI_API_KEY="..."` in `~/.zshrc`, or in the project's `.claude/settings.local.json` under `env`). Then run `python3 scripts/gen_images.py <project>/prompts.md public/vox/img`. It reads the key from `GEMINI_API_KEY` (shell or a `.env` file next to prompts.md) and skips files that already exist; `--only name.png --force` redoes one image, and `--dry-run` lists the jobs without calling the API. Never ask them to paste the key into chat. If the script says **NO QUOTA**, the key is on the free tier: tell the user, then switch to `chrome` for this video. If the model name is refused, run `--list-models` and pass `--model <name>` (or set `VOX_IMAGE_MODEL`). Before a batch of more than ~20 images, remind them that API images usually cost money.
    - **user**: hand prompts.md to the user.
-   - **chrome**: drive Gemini yourself in their Chrome.
+   - **chrome**: drive gemini.google.com yourself in the user's Chrome (Claude in Chrome), following `references/nano-banana-prompts.md`: one prompt at a time, wait for the image, download it with Gemini's own "Download full-sized image" button, then rename it to its filename in `public/vox/img/`. The first time, the user must allow gemini.google.com to download multiple files (Chrome's blocked-download icon in the address bar).
 3. When the files are in `public/vox/img/`, run `python3 scripts/check_images.py <project>/prompts.md public/vox/img`. It reports missing files and aspect problems, and makes the `_cut.png` stickers.
 4. Long videos: do the images chapter by chapter. Build chapter N while the user makes chapter N+1's images.
 

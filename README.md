@@ -33,7 +33,7 @@ When you start, Claude asks:
 Then it:
 1. researches and writes the script, then shows it to you,
 2. plans every beat (and the chapters for long videos),
-3. writes ready-to-paste **Google Nano Banana (Gemini)** prompts with exact filenames for the realistic pictures. Add a Gemini API key and the plugin generates them all for you (usually a few cents per image), or paste them into the free Gemini app yourself, or let Claude do it in your Chrome,
+3. writes ready-to-paste **Google Nano Banana (Gemini)** prompts with exact filenames for the realistic pictures. If you have a Gemini Pro plan or a paid Gemini API key (billing on in AI Studio), add your key and the plugin generates them all for you; otherwise Claude makes them for free in the Gemini app in your Chrome and downloads them,
 4. builds the scenes, checks still frames for overlaps, and renders at 1080p. Long videos render chapter by chapter and get a loudness-matched audio mix.
 
 ## Install
@@ -51,7 +51,7 @@ Then ask: *"Make a 10-minute Vox-style video about the Panama Canal."*
 - Python 3 with `numpy` + `Pillow`, and ffmpeg
 - For maps: `npm i d3-geo topojson-client world-atlas` (in a temp folder)
 - A narration (your voice, or a free TTS such as Kokoro) and Whisper for word timings
-- For images, either a Gemini API key from [AI Studio](https://aistudio.google.com/apikey) (set `GEMINI_API_KEY` in your shell or a `.env` file; never commit it) or a Google account for the free Gemini app
+- For images, either a **paid** Gemini API key from [AI Studio](https://aistudio.google.com/apikey) with billing turned on (free-tier keys get 0 images; set `GEMINI_API_KEY` in your shell, never commit it), or a Google account for the free Gemini app plus the Claude in Chrome extension
 
 ## Inside
 

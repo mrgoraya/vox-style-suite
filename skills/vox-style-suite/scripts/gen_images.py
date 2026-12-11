@@ -117,6 +117,10 @@ def generate(item, key, model, dst):
                 msg = json.loads(raw)["error"]["message"]
             except Exception:
                 msg = raw[:300]
+            if e.code == 429 and "limit: 0" in raw:
+                return ("NO QUOTA: this key is on the free tier, which allows 0 image generations. "
+                        "Turn on billing for the key's project in AI Studio (aistudio.google.com > Billing), "
+                        "or make the images for free in the Gemini app.")
             if e.code in (429, 500, 502, 503, 504) and attempt < 4:
                 wait = 10 * (attempt + 1)
                 print(f"   {e.code}, retrying in {wait}s")
@@ -167,6 +171,8 @@ def main():
         r = generate(i, key, model, img_dir / i["name"])
         print(f"   {r}")
         fails += r != "OK"
+        if r.startswith("NO QUOTA"):
+            break
         time.sleep(1.5)
     print(f"\nDone: {len(todo) - fails} ok, {fails} failed. Next: python3 check_images.py {prompts_p} {img_dir}")
     sys.exit(1 if fails else 0)
