@@ -1,6 +1,6 @@
 ---
 name: vox-style-suite
-description: Make clean, professional Vox-style explainer videos in Remotion, from a 15-second Short to a 15-minute documentary. One kit, three looks that can be mixed: ATLAS (engraved old map, FIG note card, ransom-note numbers, yellow tape tags, marker scribbles, dashed routes), WALL (grey paper wall with a light shaft, Didone dates with highlighter, torn-paper photo windows, newspaper clippings, red string evidence board) and DESK (warm desk with blind shadows, vertical Shorts, engraving cards, photoreal scenes with flash cuts, punchy caps, word-by-word caption pill, iris wipe). Six colour themes. Writes Google Nano Banana (Gemini) prompts for every realistic image. Everything is synced to the narration word by word. Use when the user says "Vox style", "Vox-style video/explainer/animation/short", "paper collage explainer", "map explainer", "history explainer like Vox", or asks for any of these looks.
+description: Make clean, professional Vox-style explainer videos in Remotion, from a 15-second Short to a documentary of any length (30 minutes and more works: it renders chapter by chapter). One kit, three looks that can be mixed: ATLAS (engraved old map, FIG note card, ransom-note numbers, yellow tape tags, marker scribbles, dashed routes), WALL (grey paper wall with a light shaft, Didone dates with highlighter, torn-paper photo windows, newspaper clippings, red string evidence board) and DESK (warm desk with blind shadows, vertical Shorts, engraving cards, photoreal scenes with flash cuts, punchy caps, word-by-word caption pill, iris wipe). Six colour themes. Writes Google Nano Banana (Gemini) prompts for every realistic image. Everything is synced to the narration word by word. Use when the user says "Vox style", "Vox-style video/explainer/animation/short", "paper collage explainer", "map explainer", "history explainer like Vox", or asks for any of these looks.
 ---
 
 # Vox-style editing
@@ -12,7 +12,7 @@ You build every frame in Remotion code. Read `references/style-guide.md` before 
 Before you write anything, ask with the AskUserQuestion tool. Skip only the questions the user has already answered.
 
 **Call 1**
-1. **Length**: 15 s · 30 s · 60 s (Short) · 3–5 min · 10–15 min · custom.
+1. **Length**: 15 s · 60 s (Short) · 3–5 min · 10–15 min · 20 min or longer · custom. There is no upper limit: long videos are split into chapters and rendered one chapter at a time.
 2. **Style**:
    - **Atlas map**: history and geography, clean, mostly code-drawn, few images.
    - **Paper wall**: dramatic true stories, archival photos, documents.
@@ -28,7 +28,11 @@ Before you write anything, ask with the AskUserQuestion tool. Skip only the ques
 4. **Format**: 16:9 YouTube · 9:16 Shorts/Reels. The warm desk style defaults to 9:16.
 
 **Call 2**
-5. **Voice**: the user's own recording · their voice clone · free stock narrator (Kokoro) · no voice (music only).
+5. **Voice**:
+   - **Free AI narrator (Kokoro)**, runs on the user's computer. Offer the voices (`narrate.py voices`): `am_michael` US male, deep storyteller (default) · `am_fenrir` US male, dramatic · `am_puck` US male, lighter · `af_heart` US female, warm · `af_bella` US female, bright · `bm_george` UK male, documentary · `bm_fable` UK male, softer · `bf_emma` UK female. If they want to hear them first, make a 5-second sample of each one they're considering (Step 4).
+   - **Their own recording**: they record each chapter after the script is approved.
+   - **Their own voice clone** (any tool): they bring the WAVs, like a recording.
+   - **No voice**: music or captions only.
 6. **Images**: first ask "Do you have a Gemini Pro plan or a paid Gemini API key (billing turned on in Google AI Studio)?"
    - **Yes (Pro plan or paid)** → `api`: ask them to add their Gemini API key themselves as `GEMINI_API_KEY` (see Step 3), then make ONE test image first. If it works, the rest are made unattended. If the script says **NO QUOTA**, the key can't make images: switch to `chrome`.
    - **No** (free plan, or no key) → `chrome`: Claude makes the images in the Gemini app in the user's Chrome and downloads them. A free-tier API key gets 0 image generations, so don't try the API.
@@ -39,7 +43,7 @@ Ask for the **topic** in plain text if the user hasn't given one. Ask also for a
 Save the answers to `<project>/vox.config.json`:
 
 ```json
-{ "topic": "...", "lengthSec": 600, "style": "mix", "theme": "classic", "format": "16:9", "voice": "kokoro:am_michael", "images": "chrome" }
+{ "topic": "...", "lengthSec": 600, "style": "mix", "theme": "classic", "format": "16:9", "voice": "kokoro:am_michael", "speed": 1.0, "images": "chrome" }
 ```
 
 Reuse that file for later videos in the same project and only ask about what changes.
@@ -47,9 +51,9 @@ Reuse that file for later videos in the same project and only ask about what cha
 ## Step 1: Research and script
 
 - **Fact-check.** Read at least two reliable sources. Every number, date and name on screen must be verifiable. Prefer "thousands" over a precise number you can't source.
-- **Word budget.** ~150 words per minute: 15 s ≈ 35 words · 60 s ≈ 150 · 5 min ≈ 750 · 10 min ≈ 1,500 · 15 min ≈ 2,200.
+- **Word budget.** ~140–150 words per minute: 15 s ≈ 35 words · 60 s ≈ 150 · 5 min ≈ 720 · 10 min ≈ 1,450 · 20 min ≈ 2,900 · 30 min ≈ 4,300. Kokoro `am_michael` at speed 1.0 speaks about 150 wpm including pauses.
 - **Sentences.** Short, concrete, one idea each. Hook in the first sentence (a date, a number, a strange fact). End on a payoff or an open question.
-- **Long videos** (≥ 3 min). Split the script into chapters of 60–120 s, each with its own mini-hook. With style "mix", alternate looks: atlas for "where", wall for "what happened", desk for "people / drama".
+- **Long videos** (≥ 3 min, no upper limit). Split the script into chapters of 60–120 s, each with its own mini-hook (a 30-minute film is about 20 chapters). With style "mix", alternate looks: atlas for "where", wall for "what happened", desk for "people / drama".
 - Show the script, plus the chapter list for long videos, to the user. Wait for approval.
 
 ## Step 2: Beat sheet
@@ -76,10 +80,14 @@ Maps, cards, numbers and labels are never images. Those are always code.
 
 ## Step 4: Voice and word times
 
-- Use the user's narration, or generate a voice (Kokoro: `kokoro_narrate.py script.txt out.wav am_michael 1.1`).
-- Get word times with Whisper (`word_timestamps=True`) → `words.json [{w,s,e}]`.
-- Every `at=` in the code comes from this file. Never guess times.
-- Check the transcript against the script; a misheard word means a wrong cue.
+`$VPY` = `~/.cache/vox-style-suite/venv/bin/python`. If it doesn't exist, run `bash scripts/setup_voice.sh` once (Kokoro + Whisper, about 2 GB, 5–15 min, run it in the background; `--whisper-only` if the user records their own voice).
+
+1. Save the narration, **as it should be spoken**, one file per chapter: `<project>/voice/ch01.txt`, `ch02.txt` … (a Short is just `ch01.txt`). Write numbers the way they're said ("seven point two million dollars", "Alexander the Second"). A blank line = a longer pause.
+2. Make the voice:
+   - **Kokoro**: to let the user choose, `$VPY scripts/narrate.py sample "One line of the script." --voice bm_george --out <project>/voice` for each voice they're considering, and send them the files. Then `$VPY scripts/narrate.py <project>/voice --voice am_michael --speed 1.0`. It writes `chNN_vXX.wav` per chapter (never overwriting old takes), joins the latest takes into `narration_vXX.wav` with a 0.8 s gap, and writes `chapters.json` (start/end of each chapter). `--only ch03` redoes one chapter and re-joins. Speed 0.9–1.1; slower feels more documentary.
+   - **Own recording or voice clone**: ask for one WAV per chapter, saved as `voice/chNN_v01.wav` (any sample rate; convert to 24 kHz mono with `ffmpeg -i in.wav -ar 24000 -ac 1 voice/ch01_v01.wav`), then join them with `$VPY scripts/narrate.py <project>/voice --join` (no Kokoro needed). One long file for the whole video also works: save it as `voice/narration_v01.wav` and skip the join.
+3. Word times: `$VPY scripts/align.py <project>/voice` → `voice/words.json [{w,s,e}]` in seconds of the final narration. It prints, per chapter, the words the voice skipped, changed or added. Fix real misreads by editing `chNN.txt` and re-narrating that chapter.
+4. Every `at=` in the code comes from `words.json`. Never guess times. Show the user the total length; if it's off the chosen length by more than ~10 %, adjust the speed or the script before building.
 
 ## Step 5: Build
 
@@ -151,10 +159,11 @@ Render 4K only on request (`--scale=2`). Never overwrite a previous render: give
 | `templates/VoxKit.tsx` | themes, time and camera helpers, engraved map, FIG card, ransom, tape tag, scribble, circle, pen arrow, route, ship, city dot, highlighter, red bar, date stamp, photo card, caption pill, window light, light shaft, paper texture, grain, vignette, iris, paper sweep |
 | `templates/VoxStyles.tsx` | wall/desk backdrops, dark paper, Ken Burns, sticker, torn window, rising fill, big title, punch caps, scatter words, glitch text, flash, newspaper, pin, string |
 | `templates/SuezTest.tsx` · `WallDemo.tsx` · `DeskDemo.tsx` · `RootVox.tsx` | the three worked 15 s demos |
-| `templates/LongForm.tsx` | the chapter skeleton for 3–15 min videos |
+| `templates/LongForm.tsx` | the chapter skeleton for long videos (3 min and up, no upper limit) |
 | `templates/demo-assets/` | the demo images (Gemini), narrations and word files, so the demos run as-is: copy `img/` and the wavs to `public/vox/` |
 | `scripts/build_map.mjs` | engraved-map data (land, countries, routes, points, graticule) |
 | `scripts/make_paper.py` | paper texture + grain |
+| `scripts/setup_voice.sh` · `scripts/narrate.py` · `scripts/align.py` | voice: one-time install of Kokoro + Whisper, AI narration with voice samples and chapter joining, word timings checked against the script |
 | `scripts/gen_images.py` | generates every image in prompts.md with a Gemini API key |
 | `scripts/check_images.py` | image checklist + white-background cut-outs |
 | `scripts/render_long.sh` · `scripts/mix_audio.py` | chunked long render + audio mix |

@@ -1,5 +1,5 @@
 /**
- * Long-form (3–15 min) skeleton. One narration track, split into CHAPTERS of ~1–2 min.
+ * Long-form skeleton (3 min and up, no upper limit). One narration track, split into CHAPTERS of ~1–2 min.
  * Each chapter is its own <Composition id="ch01"> so it can be previewed, approved and
  * rendered alone (scripts/render_long.sh), plus a "Full" composition for studio scrubbing.
  *

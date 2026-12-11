@@ -1,6 +1,6 @@
 #!/bin/bash
 # Render a long Vox video chapter by chapter (muted), join, then mix narration + SFX.
-# A full 10–15 min render in one go tends to crash Chrome; chapters also let you
+# A long render (10 min and up) in one go tends to crash Chrome; chapters also let you
 # re-render only what changed.
 #
 # Usage:

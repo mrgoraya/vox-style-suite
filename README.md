@@ -1,6 +1,6 @@
 # Vox Style Suite: Vox-style animation plugin for Claude Code
 
-**Make Vox-style animation and documentary explainer videos with Claude Code and [Remotion](https://remotion.dev): free and open source.** A Claude Code skill (plugin) that turns a topic into a finished Vox-style explainer, from a 15-second YouTube Short to a 15-minute documentary. Every map, card, label and mark is drawn in code and timed to the narrator's words, and realistic pictures come from Google Nano Banana (Gemini) prompts the plugin writes for you.
+**Make Vox-style animation and documentary explainer videos with Claude Code and [Remotion](https://remotion.dev): free and open source.** A Claude Code skill (plugin) that turns a topic into a finished Vox-style explainer, from a 15-second YouTube Short to a long documentary (30 minutes and more: there is no length limit). Every map, card, label and mark is drawn in code and timed to the narrator's words, and realistic pictures come from Google Nano Banana (Gemini) prompts the plugin writes for you.
 
 ![Vox style animation made with Claude Code: engraved atlas map, paper wall and warm desk looks](assets/demo.gif)
 
@@ -23,11 +23,11 @@
 
 When you start, Claude asks:
 - your **topic**,
-- the **length** (15 s to 15 min),
+- the **length** (15 s Shorts to 30+ min documentaries; there is no upper limit),
 - the **style** (atlas / wall / desk / mix),
 - the **colour theme**,
 - the **format** (16:9 or 9:16),
-- the **voice**,
+- the **voice** (8 free AI narrator voices you can preview, your own recording, or your voice clone),
 - how you want to make the **images**.
 
 Then it:
@@ -50,7 +50,7 @@ Then ask: *"Make a 10-minute Vox-style video about the Panama Canal."*
 - Node 20+ and a Remotion project (`npx create-video@latest`) with `@remotion/google-fonts`
 - Python 3 with `numpy` + `Pillow`, and ffmpeg
 - For maps: `npm i d3-geo topojson-client world-atlas` (in a temp folder)
-- A narration (your voice, or a free TTS such as Kokoro) and Whisper for word timings
+- A voice: the plugin installs the free Kokoro narrator and Whisper (for word timings) with `scripts/setup_voice.sh` on first use, or bring your own recording / voice clone
 - For images, either a **paid** Gemini API key from [AI Studio](https://aistudio.google.com/apikey) with billing turned on (free-tier keys get 0 images; set `GEMINI_API_KEY` in your shell, never commit it), or a Google account for the free Gemini app plus the Claude in Chrome extension
 
 ## Inside
@@ -62,7 +62,7 @@ Then ask: *"Make a 10-minute Vox-style video about the Panama Canal."*
 | `…/references/nano-banana-prompts.md` | Prompt anatomy, style blocks per look and theme, the hand-off |
 | `…/templates/VoxKit.tsx`, `VoxStyles.tsx` | ~40 components + 6 themes |
 | `…/templates/SuezTest.tsx`, `WallDemo.tsx`, `DeskDemo.tsx` | The three demos |
-| `…/templates/LongForm.tsx` | The chapter skeleton for 3–15 min videos |
-| `…/scripts/` | map builder, paper texture, Gemini API image generator, image checker + cut-outs, long render, audio mix |
+| `…/templates/LongForm.tsx` | The chapter skeleton for long videos (no upper limit) |
+| `…/scripts/` | voice setup + narration + word timings, map builder, paper texture, Gemini API image generator, image checker + cut-outs, long render, audio mix |
 
 Made by [Think with MR](https://www.youtube.com/@ThinkwithMRG). MIT licence. Demo images were generated with Google Gemini.

@@ -84,5 +84,5 @@ Generate an image: an old black ink woodcut print from a 1500s book (not a photo
 
 - Shorts / 15–60 s: 2–6 images.
 - 3–5 min: 15–30 images.
-- 10–15 min: 40–80 images. Batch them per chapter, so the user generates chapter 1's images while Claude builds chapter 1.
+- 10–15 min: 40–80 images. 20 min and longer: about 5 images per minute. Batch them per chapter, so the user generates chapter 1's images while Claude builds chapter 1.
 - Map-heavy chapters need almost none. Mix map chapters with photo chapters to keep the image count down.
