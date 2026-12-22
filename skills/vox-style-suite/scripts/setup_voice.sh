@@ -3,11 +3,13 @@
 # Makes a Python 3.12 environment with Kokoro (free AI narrator) and faster-whisper (word timings).
 #   bash setup_voice.sh                 Kokoro + Whisper (about 2 GB with the models, 5-15 min)
 #   bash setup_voice.sh --whisper-only  only Whisper, if you record your own voice
+#   bash setup_voice.sh --basic         no voice tools, only numpy + Pillow (image checks, contact sheets)
 # Python for narrate.py / align.py afterwards: ~/.cache/vox-style-suite/venv/bin/python
 set -euo pipefail
 CACHE="${VOX_CACHE:-$HOME/.cache/vox-style-suite}"
 VENV="$CACHE/venv"
-KOKORO=1; [[ "${1:-}" == "--whisper-only" ]] && KOKORO=0
+KOKORO=1; WHISPER=1
+case "${1:-}" in --whisper-only) KOKORO=0;; --basic) KOKORO=0; WHISPER=0;; esac
 mkdir -p "$CACHE"
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "MISSING: $1. $2"; exit 1; }; }
@@ -19,19 +21,24 @@ if ! command -v uv >/dev/null 2>&1; then
 fi
 
 [[ -x "$VENV/bin/python" ]] || uv venv --python 3.12 "$VENV"
-PKGS="numpy soundfile faster-whisper"
-[[ $KOKORO == 1 ]] && PKGS="$PKGS kokoro"
-uv pip install --python "$VENV/bin/python" $PKGS
+PKGS="numpy pillow soundfile"
+[[ $WHISPER == 1 ]] && PKGS="$PKGS faster-whisper"
+[[ $KOKORO == 1 ]] && PKGS="$PKGS kokoro torch<2.10"  # newer torch dropped torch.jit.script, which Kokoro needs
+uv pip install --python "$VENV/bin/python" $PKGS  # PKGS is split on purpose
 # Kokoro's English phonemizer needs this spaCy model; it can't download it by itself inside a uv env
-[[ $KOKORO == 1 ]] && uv pip install --python "$VENV/bin/python" \
-  "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+if [[ $KOKORO == 1 ]]; then uv pip install --python "$VENV/bin/python" \
+  "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"; fi
 
 "$VENV/bin/python" - <<'EOF'
-import faster_whisper; print("whisper OK")
+import numpy, PIL, soundfile; print("basics OK")
+try:
+    import faster_whisper; print("whisper OK")
+except ImportError:
+    print("whisper skipped")
 try:
     import kokoro; print("kokoro OK")
 except ImportError:
-    print("kokoro skipped (own recording)")
+    print("kokoro skipped")
 EOF
 echo
-echo "Voice setup done. Python: $VENV/bin/python"
+echo "Setup done. Python: $VENV/bin/python"

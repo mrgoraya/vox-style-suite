@@ -2,6 +2,7 @@
 
 Usage: python3 mix_audio.py <narration.wav> <cues.json> <sfx_dir> <out.wav> [duration_s]
 cues.json: [{"at": 12.3, "src": "pop", "vol": 0.25}, ...]  (src = <sfx_dir>/<src>.wav)
+<narration.wav> can be "none" for a film without a voice: SFX only, and no loudness change.
 Loudness: two-pass loudnorm to -14 LUFS / -1.5 dBTP (YouTube level).
 """
 import json
@@ -12,7 +13,7 @@ narr, cues_p, sfx_dir, out = sys.argv[1:5]
 dur = float(sys.argv[5]) if len(sys.argv) > 5 else None
 cues = json.load(open(cues_p))
 
-inputs = ["-i", narr]
+inputs = ["-i", narr] if narr != "none" else ["-f", "lavfi", "-t", str(dur or 1), "-i", "anullsrc=r=48000:cl=stereo"]
 for c in cues:
     inputs += ["-i", f"{sfx_dir}/{c['src']}.wav"]
 parts = ["[0:a]aresample=48000,aformat=channel_layouts=stereo[n]"]
@@ -24,6 +25,10 @@ for i, c in enumerate(cues, start=1):
 pad = f",apad=whole_dur={dur}" if dur else ""
 trim = f",atrim=0:{dur}" if dur else ""
 parts.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:dropout_transition=0{pad}{trim}[mix]")
+
+if narr == "none":
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", "[mix]", "-ar", "48000", "-c:a", "pcm_s16le", out], check=True)
+    sys.exit(print("wrote", out, f"({len(cues)} cues, no voice)"))
 
 # pass 1: measure
 fc = ";".join(parts) + ";[mix]loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json[o]"

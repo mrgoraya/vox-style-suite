@@ -18,10 +18,10 @@ The plugin never needs paid image tools. Everything that is a map, card, number,
    - paste the prompts ONE AT A TIME (Gemini drops a prompt sent while it is still drawing),
    - download each with "Download full-sized image",
    - rename it to the filename shown and drop it in `public/vox/img/`.
-3. Run `python3 scripts/check_images.py <project>/prompts.md <remotion>/public/vox/img`. It lists missing files and checks each image's aspect ratio. It also makes the transparent `*_cut.png` for every CUTOUT image (it removes the flat white background).
+3. Run `$VPY $SK/check_images.py prompts.md public/vox/img`. It lists missing files and checks each image's aspect ratio. It also makes the transparent `*_cut.png` for every CUTOUT image (it removes the flat white background).
 4. Only build the scenes that need images after every file is present. Scenes without images (maps, cards, ransom numbers) can be built straight away.
 
-**With a Gemini API key** (from aistudio.google.com/apikey), skip the manual steps: `python3 scripts/gen_images.py <project>/prompts.md <remotion>/public/vox/img`, then run check_images.py as in step 3. The key is read from `GEMINI_API_KEY` (or a `.env` file); never put it in chat or in git. It sends each block's aspect as the API's aspect ratio, skips images that already exist, and retries rate limits. The key needs billing turned on in AI Studio: on the free tier Google allows 0 image generations, and the script stops with **NO QUOTA**. Always make one test image first; on NO QUOTA, use the Chrome route below (free).
+**With a Gemini API key** (from aistudio.google.com/apikey), skip the manual steps: `$VPY $SK/gen_images.py prompts.md public/vox/img`, then run check_images.py as in step 3. The key is read from `GEMINI_API_KEY` (or a `.env` file); never put it in chat or in git. It sends each block's aspect as the API's aspect ratio, skips images that already exist, and retries rate limits. The key needs billing turned on in AI Studio: on the free tier Google allows 0 image generations, and the script stops with **NO QUOTA**. Always make one test image first; on NO QUOTA, use the Chrome route below (free).
 
 **Without a paid key** (the default), Claude runs the free Gemini app itself through Claude in Chrome. Send one prompt, wait for the image, then send the next. Download with the image's own "Download full-sized image" button (a scripted download is blocked after the first file). The first time, Chrome must be set to "Always allow gemini.google.com to download multiple files".
 

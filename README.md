@@ -30,11 +30,19 @@ When you start, Claude asks:
 - the **voice** (8 free AI narrator voices you can preview, your own recording, or your voice clone),
 - how you want to make the **images**.
 
-Then it:
-1. researches and writes the script, then shows it to you,
-2. plans every beat (and the chapters for long videos),
-3. writes ready-to-paste **Google Nano Banana (Gemini)** prompts with exact filenames for the realistic pictures. If you have a Gemini Pro plan or a paid Gemini API key (billing on in AI Studio), add your key and the plugin generates them all for you; otherwise Claude makes them for free in the Gemini app in your Chrome and downloads them,
-4. builds the scenes, checks still frames for overlaps, and renders at 1080p. Long videos render chapter by chapter and get a loudness-matched audio mix.
+Then it works through these steps, and you approve the ones in bold:
+
+| Step | What happens |
+|---|---|
+| **1. Script** | researches the topic into a cited brief (two sources per fact), writes the script, and has a **separate fact-check agent** check every number, date, name and on-screen label against real sources before you see it |
+| **2. Beat sheet** | plans one visual idea every 2–4 seconds |
+| 3. Images | writes **Google Nano Banana (Gemini)** prompts and makes the pictures, through your paid Gemini API key or for free in the Gemini app in your Chrome |
+| 4. Voice | the free Kokoro narrator (or your recording), with every word timed by Whisper and checked against the script |
+| 5. Build | codes each chapter, every element landing on its spoken word |
+| **6. Draft, then final** | checks a contact sheet for overlaps, shows you a 540p draft, then renders 1080p at YouTube loudness |
+| **7. Upload pack** | thumbnail (checked at phone size), title, description with chapters and sources, tags |
+
+Nothing is uploaded or posted unless you say so, and no version is ever overwritten.
 
 ## Install
 
@@ -45,24 +53,51 @@ Then it:
 
 Then ask: *"Make a 10-minute Vox-style video about the Panama Canal."*
 
+On first use Claude installs the voice tools for you (about 2 GB, 5–15 minutes, once).
+
 ## What you need
 
-- Node 20+ and a Remotion project (`npx create-video@latest`) with `@remotion/google-fonts`
-- Python 3 with `numpy` + `Pillow`, and ffmpeg
-- For maps: `npm i d3-geo topojson-client world-atlas` (in a temp folder)
-- A voice: the plugin installs the free Kokoro narrator and Whisper (for word timings) with `scripts/setup_voice.sh` on first use, or bring your own recording / voice clone
-- For images, either a **paid** Gemini API key from [AI Studio](https://aistudio.google.com/apikey) with billing turned on (free-tier keys get 0 images; set `GEMINI_API_KEY` in your shell, never commit it), or a Google account for the free Gemini app plus the Claude in Chrome extension
+- [Claude Code](https://claude.com/claude-code)
+- Node 20.19 or newer
+- ffmpeg (`brew install ffmpeg` · `winget install ffmpeg` · `sudo apt install ffmpeg`)
+- For realistic images: a Google account for the free Gemini app plus the Claude in Chrome extension, or a **paid** Gemini API key from [AI Studio](https://aistudio.google.com/apikey) (free-tier keys get 0 images; set `GEMINI_API_KEY` in your shell, never commit it). You can also make videos without any.
+
+Tested on macOS. Linux should work; on Windows use WSL.
+
+## Try the demos yourself
+
+```bash
+git clone https://github.com/mrgoraya/vox-style-suite && cd vox-style-suite
+bash skills/vox-style-suite/scripts/new_project.sh ~/vox-demo --demo
+cd ~/vox-demo
+npx remotion studio src/demo.ts                          # preview all three looks
+npx remotion render src/demo.ts VoxTest out/atlas.mp4    # or WallDemo, DeskDemo
+```
+
+## The honesty rules built in
+
+- Two independent sources per fact, or the narration says who claims it
+- An independent agent re-checks the script and every on-screen label
+- AI images are illustrations, never passed off as archive photos, and never of real, named people
+- The upload pack lists the sources and discloses the AI voice and images
 
 ## Inside
 
 | Path | What |
 |---|---|
-| `skills/vox-style-suite/SKILL.md` | The workflow: intake, script, beats, images, voice, build, check, render |
+| `skills/vox-style-suite/SKILL.md` | The workflow: intake, research + fact-check, script, beats, images, voice, build, check, render |
 | `…/references/style-guide.md` | Palette, fonts, sizes, timings and layer order of all three looks, measured frame by frame |
+| `…/references/research_and_factcheck.md` | Sources, the two-source rule, the research brief and the independent fact-check agent |
+| `…/references/qa_checklist.md` | What gets checked on every contact sheet |
 | `…/references/nano-banana-prompts.md` | Prompt anatomy, style blocks per look and theme, the hand-off |
 | `…/templates/VoxKit.tsx`, `VoxStyles.tsx` | ~40 components + 6 themes |
 | `…/templates/SuezTest.tsx`, `WallDemo.tsx`, `DeskDemo.tsx` | The three demos |
-| `…/templates/LongForm.tsx` | The chapter skeleton for long videos (no upper limit) |
-| `…/scripts/` | voice setup + narration + word timings, map builder, paper texture, Gemini API image generator, image checker + cut-outs, long render, audio mix |
+| `…/templates/LongForm.tsx` | The film skeleton: one composition per chapter, any length |
+| `…/templates/project/`, `assets/` | The starter project, paper textures and sound effects |
+| `…/scripts/` | project setup, voice setup + narration + word timings, map builder, paper texture, Gemini API image generator, image checker + cut-outs, contact sheets, chapter render, audio mix |
 
-Made by [Think with MR](https://www.youtube.com/@ThinkwithMRG). MIT licence. Demo images were generated with Google Gemini.
+## Credits and licence
+
+MIT, made by [Think with MR](https://www.youtube.com/@ThinkwithMRG). Map data: Natural Earth. Voice: Kokoro-82M. Word timing: faster-whisper. Fonts: Google Fonts. Remotion has [its own licence](https://www.remotion.dev/docs/license): free for individuals and small teams, paid for larger companies. "Vox-style" describes the look only: this project is not affiliated with or endorsed by Vox Media.
+
+Demo images were generated with Google Gemini.

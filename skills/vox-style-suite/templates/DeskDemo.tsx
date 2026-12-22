@@ -37,7 +37,7 @@ export const DeskDemo: React.FC = () => {
       {/* 1 + 2 — warm desk: the date, then the woodcut card */}
       <Show from={0} to={6.45}>
         <DeskBackdrop />
-        <DateStamp small="July" big="1518" at={0.0} bigAt={0.8} x={540} y={lerp(640, 230, prog(t, 1.75, 0.5))} size={260} italic />
+        <DateStamp small="July" big="1518" at={0.0} bigAt={0.8} x={540} y={lerp(640, 165, prog(t, 1.75, 0.5))} size={260} italic />
         <PhotoCard src={img("desk_woodcut")} at={2.08} x={540} y={1000} w={600} h={760} rot={-4} gray={false} caption="STRASBOURG" />
         <Scribble text="SHE DANCED." at={5.3} x={760} y={1450} size={62} rot={-7} color="#2B1E12" />
       </Show>
