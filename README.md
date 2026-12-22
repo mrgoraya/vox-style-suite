@@ -2,7 +2,7 @@
 
 **Make Vox-style animation and documentary explainer videos with Claude Code and [Remotion](https://remotion.dev): free and open source.** A Claude Code skill (plugin) that turns a topic into a finished Vox-style explainer, from a 15-second YouTube Short to a long documentary (30 minutes and more: there is no length limit). Every map, card, label and mark is drawn in code and timed to the narrator's words, and realistic pictures come from Google Nano Banana (Gemini) prompts the plugin writes for you.
 
-![Vox style animation made with Claude Code: engraved atlas map, paper wall and warm desk looks](assets/demo.gif)
+![Vox-style documentary made with Claude Code: engraved Alaska map, paper wall with the 1868 check, cinematic scenes](assets/demo.gif)
 
 ```
 /plugin marketplace add mrgoraya/vox-style-suite
